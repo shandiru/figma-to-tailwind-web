@@ -11,7 +11,7 @@ export async function apiFetch(path, options = {}) {
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers, credentials: 'include' });
   if (!response.ok) {
     let message = `Request failed (${response.status}). Please try again.`;
-    if (response.status === 413) message = 'This upload exceeds the server size limit. On Vercel, requests must be smaller than 4.5 MB. Export a smaller section.';
+    if (response.status === 413) message = 'This upload exceeds the backend hosting limit. Reduce the export size or check the backend host upload limit.';
     try { message = (await response.json()).error || message; } catch { /* Hosting errors may be plain text. */ }
     if (response.status === 401 && !path.startsWith('/auth/')) window.dispatchEvent(new Event('auth:expired'));
     const error = new Error(message);

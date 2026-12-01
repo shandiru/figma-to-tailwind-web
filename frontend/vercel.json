@@ -30,7 +30,7 @@
     { "source": "/super-admin/register", "destination": "/app.html" },
     {
       "source": "/api/:path*",
-      "destination": "https://figma-to-tailwind-web-nedo.vercel.app/api/:path*"
+      "destination": "https://figmatocodeapi.directstack.tech/api/:path*"
     },
     { "source": "/figma-to-tailwind", "destination": "/figma-to-tailwind/index.html" },
     { "source": "/figma-to-react", "destination": "/figma-to-react/index.html" },
