@@ -99,7 +99,7 @@ export const requestPasswordReset = asyncHandler(async (req, res) => {
     const token = opaqueToken();
     await PasswordReset.create({ _id: tokenHash(token), userId: user._id, expiresAt: new Date(Date.now() + 15 * 60 * 1000) });
     const frontendUrl = (env.clientUrl || 'http://localhost:5173').split(',')[0].trim().replace(/\/$/, '');
-    const link = new URL('/', frontendUrl);
+    const link = new URL('/app', frontendUrl);
     link.hash = new URLSearchParams({ resetToken: token }).toString();
     try { await emailService.sendPasswordReset(email, link.toString()); }
     catch (error) { await PasswordReset.deleteOne({ _id: tokenHash(token) }); throw error; }

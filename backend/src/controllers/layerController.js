@@ -13,8 +13,11 @@ export const previewLayers = asyncHandler(async (req, res) => {
     const input = await prepareInput({ mimetype: 'application/json', buffer: Buffer.from(layers) }, 'desktop');
     const { design } = input;
     const rendered = await convertLayers(input, null, { pageName: design.frame.name });
-    let preview = rendered.html;
-    for (const file of rendered.files) preview = preview.split(`assets/images/${file.file}`).join(`data:image/webp;base64,${file.buffer.toString('base64')}`);
+    const inlineImages = new Map(rendered.files.map(file => [
+      `assets/images/${file.file}`,
+      `data:image/webp;base64,${file.buffer.toString('base64')}`,
+    ]));
+    const preview = rendered.html.replace(/assets\/images\/[^"'\s)]+/g, path => inlineImages.get(path) || path);
     res.setHeader('Cache-Control', 'no-store');
     res.json({ design, preview, warnings: [...new Set([...(Array.isArray(design.warnings) ? design.warnings : []), ...rendered.warnings])] });
   } finally { active--; }

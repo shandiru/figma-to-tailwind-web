@@ -121,20 +121,36 @@ export async function convertLayers(desktop, mobile, opts, tablet) {
   let textCount = 0;
   const assetCache = new Map();
   const frames = {};
+  let activeImageEncodes = 0;
+  const imageEncodeWaiters = [];
+  const encodeArtworkLimited = async (...args) => {
+    if (activeImageEncodes >= 3) await new Promise(resolve => imageEncodeWaiters.push(resolve));
+    else activeImageEncodes++;
+    try { return await encodeArtwork(...args); }
+    finally {
+      const next = imageEncodeWaiters.shift();
+      if (next) next();
+      else activeImageEncodes--;
+    }
+  };
   const imageAsset = async (encoded, prefix, layerPath, geometry) => {
     const geometryKey = `${geometry.width}:${geometry.height}`;
-    const cached = assetCache.get(encoded);
+    let cached = assetCache.get(encoded);
     if (cached?.has('*')) return cached.get('*');
     if (cached?.has(geometryKey)) return cached.get(geometryKey);
+    if (!cached) { cached = new Map(); assetCache.set(encoded, cached); }
     const file = `${prefix}-${++assets}.webp`;
-    const { buffer, reduced, viewportRepaired, usedGeometry } = await encodeArtwork(encoded, layerPath, geometry);
-    files.push({ file, buffer });
-    if (reduced) warnings.add(`Artwork "${String(layerPath).slice(-200)}" was rasterised at a reduced resolution to fit image format limits. Its layout dimensions are unchanged.`);
-    if (viewportRepaired) warnings.add(`SVG raster dimensions were repaired for "${String(layerPath).slice(-200)}". Its measured layer size and position are unchanged.`);
-    const src = `assets/images/${file}`;
-    if (!cached) assetCache.set(encoded, new Map());
-    assetCache.get(encoded).set(usedGeometry ? geometryKey : '*', src);
-    return src;
+    const pending = (async () => {
+      const { buffer, reduced, viewportRepaired, usedGeometry } = await encodeArtworkLimited(encoded, layerPath, geometry);
+      files.push({ file, buffer });
+      if (reduced) warnings.add(`Artwork "${String(layerPath).slice(-200)}" was rasterised at a reduced resolution to fit image format limits. Its layout dimensions are unchanged.`);
+      if (viewportRepaired) warnings.add(`SVG raster dimensions were repaired for "${String(layerPath).slice(-200)}". Its measured layer size and position are unchanged.`);
+      const src = `assets/images/${file}`;
+      cached.set(usedGeometry ? geometryKey : '*', src);
+      return src;
+    })();
+    cached.set(geometryKey, pending);
+    return pending;
   };
 
   async function render(node, frameWidth, root = false, depth = 0, parentPath = '', parentBorder = { left: 0, top: 0 }) {
@@ -210,9 +226,8 @@ export async function convertLayers(desktop, mobile, opts, tablet) {
       return `<img data-layer="${name}" alt="${name}" src="${src}" class="${escape(classes.join(' '))} max-w-none object-fill">`;
     }
     if (node.children !== undefined && !Array.isArray(node.children)) throw new ApiError(400, 'Invalid layer children.');
-    const children = [];
     const ownBorder = borderOffsets(css);
-    for (const child of node.children || []) children.push(await render(child, frameWidth, false, depth + 1, layerPath, ownBorder));
+    const children = await Promise.all((node.children || []).map(child => render(child, frameWidth, false, depth + 1, layerPath, ownBorder)));
     // A CTA section is a layout container. Nested buttons cause HTML parsers
     // to close ancestors early and reparent later artwork outside the section.
     const isButton = !root && buttonCandidate(node) && !(node.children || []).some(child => containsButton(child));

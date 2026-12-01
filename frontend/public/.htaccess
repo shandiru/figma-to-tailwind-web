@@ -1,0 +1,18 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve the dedicated workspace entry for these client-side routes.
+  RewriteRule ^app/?$ app.html [L]
+  RewriteRule ^super-admin/register/?$ app.html [L]
+
+  # API calls belong to the separate backend subdomain.
+  RewriteRule ^api(?:/|$) - [L]
+
+  # Keep real files and generated SEO pages available as-is.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Let the React app handle the remaining frontend routes on refresh.
+  RewriteRule ^ index.html [L]
+</IfModule>

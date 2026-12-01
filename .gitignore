@@ -2,6 +2,7 @@ node_modules/
 dist/
 .env*
 !.env.example
+!.env.production
 backend/secrets/
 backend/storage/
 *.log
