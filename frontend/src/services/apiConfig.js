@@ -1,5 +1,5 @@
 export function resolveApiBase({ production, configured } = {}) {
-  // Keep HttpOnly cookies first-party even with a stale absolute deployment URL.
-  if (production) return '/api';
+  // Vercel can use its same-origin /api proxy; other hosts can point directly
+  // to the API subdomain with VITE_API_URL.
   return (configured?.trim() || '/api').replace(/\/$/, '');
 }

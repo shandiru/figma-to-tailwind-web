@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { resolveApiBase } from '../src/services/apiConfig.js';
 
-test('production uses the frontend proxy despite a stale absolute API env value', () => {
-  for (const configured of [undefined, '', '/api', 'https://figma-to-tailwind-web-nedo.vercel.app/api', 'https://another-backend.example/api/']) {
-    assert.equal(resolveApiBase({ production: true, configured }), '/api');
-  }
+test('production supports a configured API subdomain as well as the same-origin proxy', () => {
+  assert.equal(resolveApiBase({ production: true, configured: 'https://figmatocodeapi.directstack.tech/api/' }), 'https://figmatocodeapi.directstack.tech/api');
+  assert.equal(resolveApiBase({ production: true }), '/api');
 });
 test('development supports the Vite proxy and a configured local backend', () => {
   assert.equal(resolveApiBase({ production: false }), '/api');
