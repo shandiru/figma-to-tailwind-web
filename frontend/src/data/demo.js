@@ -9,7 +9,7 @@ export function demoDesign(mobile = false) {
     format: 'figma-to-tailwind', version: 1, fonts: ['Instrument Sans'], warnings: [],
     frame: box('Studio landing page', 0, 0, width, mobile ? 740 : 680, { background: '#f5f2eb' }, [
       text('Wordmark', 'form & field', 32, 30, 220, 23, '#243a31', '700'),
-      ...(!mobile ? [text('Navigation', 'Our work       About       Contact', 690, 36, 350, 14)] : []),
+      ...(!mobile ? [text('Navigation', 'Our work       Abouts       Contact', 690, 36, 350, 14)] : []),
       text('Eyebrow', 'INDEPENDENT DESIGN STUDIO', 32, 135, 330, 11, '#69786e', '600'),
       text('Heading line 1', 'Good things', 32, 175, width - 64, mobile ? 49 : 80, '#243a31', '600'),
       text('Heading line 2', 'take shape.', 32, mobile ? 238 : 270, width - 64, mobile ? 49 : 80, '#243a31', '600'),
