@@ -1,9 +1,12 @@
-name: Deploy to Hostinger
+name: Deploy frontend to Hostinger
 
 on:
   push:
     branches:
       - main
+    paths:
+      - "frontend/**"
+      - ".github/workflows/deploy-hostinger.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,12 +28,16 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        working-directory: frontend
+        run: npm ci --no-audit --no-fund
 
       - name: Build site
+        working-directory: frontend
         run: npm run build
 
       - name: Configure SSH
@@ -66,6 +73,7 @@ jobs:
           "mkdir -p '$HOSTINGER_DEPLOY_PATH'"
 
       - name: Upload built site
+        working-directory: frontend
         run: >-
           scp -i ~/.ssh/hostinger_deploy_key
           -P "$HOSTINGER_PORT"
