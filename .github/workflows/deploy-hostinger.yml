@@ -19,7 +19,7 @@ jobs:
       HOSTINGER_HOST: 82.29.186.39
       HOSTINGER_PORT: 65002
       HOSTINGER_USERNAME: u603509168
-      HOSTINGER_DEPLOY_PATH: /home/u603509168/domains/directstack.tech/figmatocode.directstack.tech/public_html
+      HOSTINGER_DEPLOY_PATH: /home/u603509168/domains/figmatocode.directstack.tech/public_html
 
     steps:
       - name: Check out repository
