@@ -1,0 +1,73 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HOSTINGER_HOST: 82.29.186.39
+      HOSTINGER_PORT: 65002
+      HOSTINGER_USERNAME: u603509168
+      HOSTINGER_DEPLOY_PATH: /home/u603509168/domains/directstack.tech/figmatocode.directstack.tech/public_html
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build site
+        run: npm run build
+
+      - name: Configure SSH
+        env:
+          HOSTINGER_SSH_KEY_B64: ${{ secrets.HOSTINGER_SSH_KEY_B64 }}
+        run: |
+          mkdir -p ~/.ssh
+          if [ -z "$HOSTINGER_SSH_KEY_B64" ]; then
+            echo "Missing repository secret HOSTINGER_SSH_KEY_B64."
+            exit 1
+          fi
+          printf '%s' "$HOSTINGER_SSH_KEY_B64" | base64 --decode > ~/.ssh/hostinger_deploy_key
+          chmod 600 ~/.ssh/hostinger_deploy_key
+          if ! ssh-keygen -y -f ~/.ssh/hostinger_deploy_key >/dev/null 2>&1; then
+            echo "The SSH key secret is invalid or passphrase-protected. Add a valid, unencrypted private key encoded as Base64."
+            exit 1
+          fi
+          ssh-keyscan -p "$HOSTINGER_PORT" -t ed25519 "$HOSTINGER_HOST" 2>/dev/null > ~/.ssh/known_hosts
+          actual_fingerprint="$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk '{print $2}')"
+          echo "Observed Hostinger ED25519 fingerprint: ${actual_fingerprint:-not found}"
+          expected_fingerprint='SHA256:w/ZYs1Sf+HqTnsvcUWGi803+/V0NBkEBM6/mg/HDc7I'
+          if [ "$actual_fingerprint" != "$expected_fingerprint" ]; then
+            echo "Hostinger SSH fingerprint did not match the value in the Hostinger dashboard."
+            exit 1
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+      - name: Create deployment directory
+        run: >-
+          ssh -i ~/.ssh/hostinger_deploy_key
+          -p "$HOSTINGER_PORT"
+          "$HOSTINGER_USERNAME@$HOSTINGER_HOST"
+          "mkdir -p '$HOSTINGER_DEPLOY_PATH'"
+
+      - name: Upload built site
+        run: >-
+          scp -i ~/.ssh/hostinger_deploy_key
+          -P "$HOSTINGER_PORT"
+          -r dist/.
+          "$HOSTINGER_USERNAME@$HOSTINGER_HOST:$HOSTINGER_DEPLOY_PATH/"
