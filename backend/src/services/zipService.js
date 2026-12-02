@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 import { env } from '../config/env.js';
 
 const readme = (name, format) => `# ${name}
@@ -70,7 +70,7 @@ export async function createZip(id, name, html, imageFiles, report = {}) {
     const zipPath = path.join(env.storageDir, `${id}.zip`);
     await new Promise((resolve, reject) => {
       const stream = fs.createWriteStream(zipPath);
-      const archive = archiver('zip', { zlib: { level: 9 } });
+      const archive = new ZipArchive({ zlib: { level: 9 } });
       stream.on('close', resolve);
       archive.on('error', reject);
       archive.pipe(stream);

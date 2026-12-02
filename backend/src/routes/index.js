@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
-import archiver from 'archiver';
+import { ZipArchive } from 'archiver';
 import { fileURLToPath } from 'node:url';
 import { upload } from '../middleware/upload.js';
 import { convert, history, downloadById } from '../controllers/convertController.js';
@@ -9,7 +9,7 @@ import { previewLayers } from '../controllers/layerController.js';
 
 const router = Router();
 router.get('/plugin', (_req, res, next) => {
-  const archive = archiver('zip', { zlib: { level: 9 } });
+  const archive = new ZipArchive({ zlib: { level: 9 } });
   archive.on('error', next);
   res.setHeader('Cache-Control', 'no-store');
   res.attachment('frame-to-code-plugin-v1.15.zip');
