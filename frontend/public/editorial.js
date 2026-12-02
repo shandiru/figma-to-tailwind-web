@@ -2,7 +2,7 @@
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const stages = Object.fromEntries([...document.querySelectorAll('[data-stage]')].map(node => [node.dataset.stage, node]));
-  const rail = document.querySelector('.seed-rail');
+  const rail = document.querySelector('.output-rail');
   const railMeter = document.querySelector('.rail-meter i');
   const packetCues = [...document.querySelectorAll('[data-cue]')];
   const packetLot = document.querySelector('[data-packet-lot]');
@@ -20,7 +20,7 @@
   let frame = 0;
 
   function setupReveal() {
-    const selectors = 'h1,h2,h3,.micro-label,.manifesto-foot,.hero-meta span,.hero-scroll,.seed-card,.seed-card-copy>div,.packet-cues li,.packet-row,.packet-status,.season-chapters article,.season-note,tbody tr,summary,.footer-top>*,.footer-bottom span,button,.fr-header nav a';
+    const selectors = 'h1,h2,h3,.micro-label,.manifesto-foot,.hero-meta span,.hero-scroll,.output-card,.output-card-copy>div,.packet-cues li,.packet-row,.packet-status,.season-chapters article,.season-note,tbody tr,summary,.footer-top>*,.footer-bottom span,button,.fr-header nav a';
     const nodes = [...document.querySelectorAll(selectors)];
     nodes.forEach((node, index) => {
       node.dataset.rev = '';
@@ -62,9 +62,11 @@
 
   function fitPoster() {
     document.querySelectorAll('[data-fit]').forEach(node => {
-      const characters = Math.max(1, node.textContent.trim().length);
-      const cap = Math.min(21, 92 / (characters * .44));
-      node.style.fontSize = `min(${cap}vw, 310px)`;
+      const measure = document.createElement('canvas').getContext('2d');
+      measure.font = '100px Anton';
+      const textWidth = Math.max(1, measure.measureText(node.textContent.trim()).width);
+      const fit = (node.parentElement.clientWidth * 100) / textWidth;
+      node.style.fontSize = `${Math.min(innerWidth * .21, 310, fit)}px`;
     });
   }
 
@@ -85,30 +87,26 @@
   function drawPlate(canvas, time = 0) {
     const { ctx, width: w, height: h } = sizeCanvas(canvas);
     const type = canvas.dataset.plate || '';
-    const bg = type.includes('tomato') ? '#ddd3c5' : type.includes('flower') ? '#dfd6ca' : type.includes('bean') ? '#d4d5c4' : type.includes('carrot') ? '#ddd1c3' : type.includes('lettuce') ? '#cfd5c5' : '#d6d2c5';
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-.14); ctx.strokeStyle = 'rgba(23,23,23,.2)'; ctx.lineWidth = .8;
-    for (let y = -h; y < h; y += 15) { ctx.beginPath(); ctx.moveTo(-w, y); ctx.bezierCurveTo(-w * .25, y + 7, w * .2, y - 6, w, y + 2); ctx.stroke(); }
-    ctx.restore();
-    const colors = type.includes('tomato') ? ['#b92725','#ef493c','#66804b'] : type.includes('flower') ? ['#ef8e74','#d97958','#6c794b'] : type.includes('bean') ? ['#5f7654','#87975e','#b1a16c'] : type.includes('carrot') ? ['#d87942','#efad68','#68784a'] : type.includes('lettuce') ? ['#687c55','#93a275','#b9ad78'] : ['#6c7950','#97a16b','#bd945d'];
-    ctx.save(); ctx.translate(w / 2, h * .55); ctx.rotate(-.12);
-    for (let i = 0; i < 7; i++) {
-      const x = (i - 3) * Math.min(w * .095, 32); const y = Math.sin(i * 1.7) * h * .09;
-      if (type.includes('flower')) {
-        ctx.fillStyle = colors[i % 2];
-        for (let p = 0; p < 9; p++) { const a = p * Math.PI * 2 / 9; ctx.beginPath(); ctx.ellipse(x + Math.cos(a) * 13, y + Math.sin(a) * 13, 6, 10, a, 0, Math.PI * 2); ctx.fill(); }
-        ctx.fillStyle = '#aa7840'; ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI * 2); ctx.fill();
-      } else if (type.includes('carrot')) {
-        ctx.fillStyle = colors[i % colors.length]; ctx.beginPath(); ctx.moveTo(x, y - 25); ctx.quadraticCurveTo(x + 12, y, x + 1, y + 39 + i % 3 * 5); ctx.quadraticCurveTo(x - 12, y, x, y - 25); ctx.fill();
-        ctx.strokeStyle = '#657b4d'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x, y - 22); ctx.lineTo(x - 9, y - 38); ctx.moveTo(x, y - 22); ctx.lineTo(x + 10, y - 36); ctx.stroke();
-      } else {
-        ctx.fillStyle = colors[i % colors.length]; ctx.beginPath(); ctx.ellipse(x, y, 17, 25, .25 * i, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = 'rgba(23,23,23,.26)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y - 20); ctx.quadraticCurveTo(x - 3, y, x, y + 22); ctx.stroke();
-      }
+    const accent = type === 'react' ? '#7770df' : type === 'vue' ? '#54a67a' : '#ef493c';
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#e7e2d8'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#fffdf8'; ctx.fillRect(w * .08, h * .1, w * .84, h * .78);
+    ctx.strokeStyle = '#171717'; ctx.lineWidth = 1; ctx.strokeRect(w * .08, h * .1, w * .84, h * .78);
+    ctx.fillStyle = '#241a12'; ctx.fillRect(w * .08, h * .1, w * .84, h * .12);
+    for (let dot = 0; dot < 3; dot++) { ctx.fillStyle = dot === 0 ? accent : '#e7e2d8'; ctx.beginPath(); ctx.arc(w * (.12 + dot * .035), h * .16, 3, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#171717'; ctx.fillRect(w * .14, h * .3, w * .36, h * .065);
+    ctx.fillStyle = '#77736d'; ctx.fillRect(w * .14, h * .4, w * .58, 3);
+    ctx.fillRect(w * .14, h * .44, w * .46, 3);
+    if (type === 'project') {
+      ctx.fillStyle = '#241a12'; ctx.fillRect(w * .14, h * .52, w * .72, h * .26);
+      for (let line = 0; line < 5; line++) { ctx.fillStyle = line % 2 ? '#d4c7a9' : accent; ctx.fillRect(w * .19, h * (.57 + line * .035), w * (.2 + (line % 3) * .08), 2); }
+      ctx.fillStyle = '#fffdf8'; ctx.font = '9px "Martian Mono",monospace'; ctx.fillText('FRAME → FILES', w * .56, h * .72);
+    } else {
+      ctx.fillStyle = '#d9d3c7'; ctx.fillRect(w * .14, h * .52, w * .2, h * .24);
+      ctx.fillStyle = accent; ctx.fillRect(w * .4, h * .52, w * .2, h * .24);
+      ctx.fillStyle = '#d9d3c7'; ctx.fillRect(w * .66, h * .52, w * .2, h * .24);
     }
-    ctx.restore();
-    ctx.fillStyle = 'rgba(23,23,23,.55)'; ctx.font = '9px "Martian Mono",monospace'; ctx.fillText('FALLOW ROW  /  FIELD STUDY  014', 15, h - 13);
-    if (time && type === 'tomato-packet') { ctx.globalAlpha = .035; ctx.fillStyle = '#ef493c'; ctx.fillRect(Math.sin(time / 1800) * 8, 0, w, h); }
+    ctx.fillStyle = 'rgba(23,23,23,.62)'; ctx.font = '8px "Martian Mono",monospace'; ctx.fillText(type.toUpperCase() + ' / FRAME TO CODE', w * .12, h * .83);
+    if (time) { ctx.globalAlpha = .035; ctx.fillStyle = accent; ctx.fillRect(Math.sin(time / 1800) * 8, 0, w, h); }
   }
 
   function drawSoil(canvas, time) {
@@ -141,13 +139,13 @@
     currentPhase.packet = phase;
     packetCues.forEach(cue => cue.classList.toggle('is-active', Number(cue.dataset.cue) <= phase));
     if (phase < 1) {
-      packetLot.textContent = '— — —'; packetGerm.textContent = 'Pending'; packetSow.textContent = '— — —'; packetStatus.textContent = 'SELECTION IN PROGRESS';
+      packetLot.textContent = 'PLUGIN JSON'; packetGerm.textContent = 'CHOOSE ONE'; packetSow.textContent = 'PREVIEW + ZIP'; packetStatus.textContent = 'READY WHEN YOU ARE';
     } else if (phase === 1) {
-      packetLot.textContent = 'FR-26-014'; packetGerm.textContent = '94%'; packetSow.textContent = 'MAR — MAY'; packetStatus.textContent = 'LOT TESTED / 94% GERMINATION';
+      packetLot.textContent = 'FRAME.JSON'; packetGerm.textContent = 'SECTION SELECTED'; packetSow.textContent = 'CHOOSE FORMAT'; packetStatus.textContent = 'FRAME IMPORTED';
     } else if (phase === 2) {
-      packetLot.textContent = 'FR-26-014'; packetGerm.textContent = '94%'; packetSow.textContent = 'MAR — MAY'; packetStatus.textContent = 'PACKET FILLED / READY TO SEND';
+      packetLot.textContent = 'FRAME.JSON'; packetGerm.textContent = 'HTML / REACT / VUE'; packetSow.textContent = 'BUILD PROJECT'; packetStatus.textContent = 'OUTPUT FORMAT SELECTED';
     } else {
-      packetLot.textContent = 'FR-26-014'; packetGerm.textContent = '94%'; packetSow.textContent = 'MAR — MAY'; packetStatus.textContent = 'READY FOR YOUR GARDEN';
+      packetLot.textContent = 'FRAME.JSON'; packetGerm.textContent = 'PREVIEW READY'; packetSow.textContent = 'DOWNLOAD ZIP'; packetStatus.textContent = 'REVIEW THE PREVIEW, THEN DOWNLOAD';
     }
   }
 
@@ -186,13 +184,14 @@
       currentPhase.season = chapter;
       chapters.forEach(node => node.classList.toggle('is-active', Number(node.dataset.chapter) === chapter));
     }
-    document.querySelectorAll('.soil-canvas').forEach(canvas => drawSoil(canvas, time));
+    document.querySelectorAll('.matrix-canvas').forEach(canvas => drawSoil(canvas, time));
     document.querySelectorAll('.contour-canvas').forEach(canvas => drawContours(canvas, time));
     document.querySelectorAll('[data-plate]').forEach(canvas => drawPlate(canvas, time));
   }
   function requestRender(time = performance.now()) { if (!frame) frame = requestAnimationFrame(render.bind(null, time)); }
 
   setupReveal(); fitPoster();
+  document.fonts?.ready?.then(fitPoster);
   addEventListener('scroll', () => requestRender(), { passive: true });
   addEventListener('resize', () => { fitPoster(); requestRender(); }, { passive: true });
   if (reduceMotion) render(performance.now());
