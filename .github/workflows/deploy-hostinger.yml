@@ -3,7 +3,7 @@ name: Deploy frontend to Hostinger
 on:
   push:
     branches:
-      - main
+      - dec-12
     paths:
       - "frontend/**"
       - ".github/workflows/deploy-hostinger.yml"
