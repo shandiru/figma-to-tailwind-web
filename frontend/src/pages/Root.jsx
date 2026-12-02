@@ -40,6 +40,6 @@ export default function Root() {
     catch (error) { if (error.status === 401) { setCsrfToken(''); setUser(null); } else setNotice(error.message); }
     finally { setSigningOut(false); }
   };
-  if (loading) return <main className="grid min-h-screen place-items-center bg-[#fafaf8]"><div className="space-y-6 text-center"><Brand/><p role="status" className="text-xs text-slate-500">Opening your workspace…</p></div></main>;
+  if (loading) return <main className="grid min-h-screen place-items-center bg-[#e7e2d8]"><div className="space-y-6 text-center"><Brand/><p role="status" className="text-xs text-slate-500">Opening your workspace…</p></div></main>;
   return user ? <><App key={user.id} user={user} onLogout={logout} signingOut={signingOut}/>{notice && <div role="alert" className="fixed bottom-5 left-5 right-5 border border-red-200 bg-white p-4 text-sm text-red-700 shadow-lg">{notice}</div>}</> : <AuthPage superAdminRegistration={superAdminRegistration} notice={notice} onAuthenticated={value => { authRevision.current++; setNotice(''); setUser(value); }}/>;
 }

@@ -122,7 +122,7 @@ export default function App({ user = null, onLogout, signingOut = false }) {
 
   const readyCount = Number(Boolean(desktop)) + Number(Boolean(tablet)) + Number(Boolean(mobile));
   if (user?.role === 'superadmin' && view === 'admin') return <SuperAdminDashboard user={user} onOpenWorkspace={() => setView('workspace')} onLogout={onLogout} signingOut={signingOut}/>;
-  return <div className="studio min-h-screen bg-[#f4f5f7] text-slate-800">
+  return <div className="studio min-h-screen bg-[#e7e2d8] text-slate-800">
     <aside className="studio-sidebar hidden xl:flex">
       <div className="border-b border-white/10 px-6 py-7"><Brand light/><p className="mt-4 pl-[52px] text-[9px] font-medium uppercase tracking-[.25em] text-slate-500">Design development studio</p></div>
       <nav className="space-y-1 p-4" aria-label="Workspace navigation">

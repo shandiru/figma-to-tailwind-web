@@ -63,7 +63,7 @@ export default function AuthPage({ onAuthenticated, notice = '', superAdminRegis
   };
   const verifying = mode === 'verify';
   return <main className="auth-layout min-h-screen lg:grid lg:grid-cols-[1fr_1fr]">
-    <section className="auth-story relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#171a2b] p-12 text-white lg:flex xl:p-16">
+    <section className="auth-story relative hidden min-h-screen flex-col justify-between overflow-hidden bg-[#241a12] p-12 text-white lg:flex xl:p-16">
       <Brand light/>
       <div className="relative z-10 max-w-lg py-16">
         <p className="mb-7 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.25em] text-violet-300"><span className="h-px w-8 bg-violet-400"/>A place for your next idea</p>
@@ -73,7 +73,7 @@ export default function AuthPage({ onAuthenticated, notice = '', superAdminRegis
       </div>
       <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-xs text-slate-400"><span>Editable HTML</span><span>Responsive layouts</span><span>Your private workspace</span></div>
     </section>
-    <section className="flex min-h-screen flex-col bg-[#fafaf8] px-6 py-8 sm:px-12 lg:px-16">
+    <section className="flex min-h-screen flex-col bg-[#e7e2d8] px-6 py-8 sm:px-12 lg:px-16">
       <div className="flex items-center justify-between gap-5 lg:justify-end"><span className="lg:hidden"><Brand/></span>{superAdminRegistration ? <a href="/" className="text-xs font-semibold text-violet-700 underline-offset-4 hover:underline">Back to sign in ↗</a> : <span className="text-xs text-slate-500">{mode === 'login' ? 'New around here?' : 'Already have an account?'} <button type="button" disabled={busy} onClick={() => switchMode(mode === 'login' ? 'register' : 'login')} className="ml-2 font-semibold text-violet-700 underline-offset-4 hover:underline disabled:opacity-50">{mode === 'login' ? 'Create an account' : 'Sign in'} ↗</button></span>}</div>
       <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-14">
         <p className="mb-5 text-[10px] font-semibold uppercase tracking-[.24em] text-violet-600">{verifying ? 'One last step' : mode === 'forgot' || mode === 'reset' ? 'Account recovery' : superAdminRegistration ? 'Super Admin setup' : mode === 'register' ? 'Start building' : 'Your workspace awaits'}</p>
@@ -96,7 +96,7 @@ export default function AuthPage({ onAuthenticated, notice = '', superAdminRegis
         {verifying && <div className="mt-6 flex flex-wrap items-center justify-between gap-4 text-xs"><button type="button" onClick={resend} disabled={busy || remaining > 0} className="font-semibold text-violet-700 disabled:text-slate-400">{remaining > 0 ? `Resend in ${remaining}s` : 'Resend code'}</button><button type="button" disabled={busy} onClick={() => switchMode('register')} className="text-slate-500 hover:text-slate-800">Change email</button></div>}
         <div className="mt-9 flex items-center gap-3 border-t border-slate-200 pt-6 text-[11px] leading-5 text-slate-500"><svg className="shrink-0 text-violet-500" width="16" height="18" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M10 1L2 4v6c0 5 8 10 8 10s8-5 8-10V4L10 1Z"/><path d="m6 10 3 3 5-6"/></svg><span>Email verified accounts. Your design history stays private.</span></div>
       </div>
-      <p className="text-center text-[10px] tracking-wide text-slate-400">FRAME TO CODE · BUILT FOR YOUR NEXT CHAPTER</p>
+      <p className="text-center text-[10px] tracking-wide text-slate-400">FRAME TO CODE · DEVELOPED BY DIRUSHAN</p>
       {!superAdminRegistration && mode === 'login' && <a href="/super-admin/register" className="mt-3 text-center text-[10px] text-slate-400 underline-offset-4 hover:text-violet-700 hover:underline">Super Admin registration</a>}
     </section>
   </main>;
