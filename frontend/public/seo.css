@@ -24,3 +24,81 @@ a{color:#5438cb}a:hover{color:#38258f}a:focus-visible,button:focus-visible,summa
 .final-cta h2{color:#fff}
 .footer-bottom{width:min(1160px,calc(100% - 40px));margin-inline:auto}
 @media(max-width:640px){.footer-bottom{width:calc(100% - 32px)}}
+/* Memphis palette, typography, motion, and hard shadows apply to the public home page only. */
+body.home-page { --ink:#17140d; --muted:#514c43; --purple:#6b5be6; --line:#17140d; color:#17140d; background:#f5efe2; font-family:'DM Sans',sans-serif; overflow-x:hidden; }
+body.home-page .site-header { position:relative; z-index:5; min-height:82px; border:0; background:#f5efe2; }
+body.home-page .site-header .brand { display:flex; align-items:center; gap:10px; font-family:'Bricolage Grotesque',sans-serif; font-size:25px; font-weight:800; letter-spacing:-1.2px; }
+body.home-page .site-header .brand::before { content:'↝'; display:grid; width:40px; height:40px; place-items:center; border:3px solid #17140d; border-radius:10px; background:#ffc531; box-shadow:4px 4px 0 #17140d; color:#17140d; font-size:22px; }
+body.home-page .site-header .brand span { color:#17140d; }
+body.home-page .site-header nav a:not(.button) { color:#17140d; font-weight:600; }
+body.home-page .site-header nav a:not(.button):hover { color:#ff5b57; }
+body.home-page .button { border:3px solid #17140d; border-radius:999px; background:#12b3a4; box-shadow:5px 5px 0 #17140d; color:white; transition:transform .15s,box-shadow .15s; }
+body.home-page .button:hover { transform:translate(2px,2px); box-shadow:3px 3px 0 #17140d; background:#12b3a4; color:white; }
+body.home-page .button.secondary { background:white; color:#17140d; border-color:#17140d; box-shadow:5px 5px 0 #17140d; }
+body.home-page .hero { position:relative; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:4rem; align-items:center; padding-block:48px 66px; }
+body.home-page .hero-copy { position:relative; z-index:1; max-width:620px; }
+body.home-page .hero .eyebrow { display:inline-flex; align-items:center; gap:9px; padding:9px 14px; border:3px solid #17140d; border-radius:999px; background:#6b5be6; box-shadow:4px 4px 0 #17140d; color:white; font-size:12px; letter-spacing:.04em; }
+body.home-page .hero .eyebrow::before { content:''; width:9px; height:9px; border-radius:50%; background:#ffc531; }
+body.home-page .hero h1,body.home-page .section h2 { font-family:'Bricolage Grotesque',sans-serif; font-weight:800; letter-spacing:-.055em; color:#17140d; }
+body.home-page .hero h1 { max-width:670px; font-size:clamp(54px,6vw,78px); line-height:.98; }
+body.home-page .lead { color:#514c43; }
+body.home-page .marker { position:relative; z-index:0; white-space:nowrap; }
+body.home-page .marker::after { position:absolute; z-index:-1; right:-.04em; bottom:.04em; left:-.04em; height:.28em; background:#ffc531; content:''; transform:rotate(-1.5deg); }
+body.home-page .hero .actions .button { min-height:54px; padding-inline:24px; background:#ff5b57; box-shadow:8px 8px 0 #17140d; }
+body.home-page .hero .actions .button:hover { box-shadow:4px 4px 0 #17140d; }
+body.home-page .hero .actions .button.secondary { background:white; color:#17140d; }
+body.home-page .visual { display:none; }
+.memphis-dashboard { position:relative; z-index:1; width:100%; max-width:490px; justify-self:end; overflow:hidden; border:3px solid #17140d; border-radius:22px; background:white; box-shadow:8px 8px 0 #17140d; transform:rotate(-2deg); }
+.memphis-browser { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-bottom:2px solid #17140d; background:#fff9ed; font-size:12px; }
+.memphis-browser>span { display:flex; gap:6px; }
+.memphis-browser i { width:11px; height:11px; border:2px solid #17140d; border-radius:50%; background:#ff5b57; }
+.memphis-browser i:nth-child(2) { background:#ffc531; }.memphis-browser i:nth-child(3) { background:#12b3a4; }
+.memphis-dashboard-body { padding:18px; }
+.memphis-dash-title { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.memphis-dash-title small { color:#777166; font-size:10px; font-weight:700; letter-spacing:.1em; }
+.memphis-dash-title h3 { margin:2px 0 0; font:800 21px/1.1 'Bricolage Grotesque',sans-serif; letter-spacing:-.04em; }
+.memphis-dash-title>b { padding:7px 10px; border:2px solid #17140d; border-radius:999px; background:#12b3a4; color:white; font-size:10px; }
+.memphis-chart { margin-top:15px; padding:12px; border:2px solid #17140d; border-radius:10px; background:#faf7ef; }
+.memphis-bars { display:flex; height:120px; align-items:end; justify-content:space-around; gap:9px; }
+.memphis-bars i { width:12%; border:2px solid #17140d; border-radius:7px 7px 0 0; background:#ffc531; height:44%; }
+.memphis-bars i:nth-child(2){height:62%;background:#ff5b57}.memphis-bars i:nth-child(3){height:52%;background:#6b5be6}.memphis-bars i:nth-child(4){height:82%;background:#12b3a4}.memphis-bars i:nth-child(5){height:70%;background:#3aa0ff}.memphis-bars i:nth-child(6){height:96%;background:#ff5b57}
+.memphis-labels { display:flex; justify-content:space-between; margin-top:8px; color:#777166; font-size:9px; }
+.memphis-tasks { display:grid; gap:7px; margin-top:13px; }
+.memphis-tasks p { display:flex; align-items:center; gap:9px; margin:0; padding:8px 10px; border:2px solid #17140d; border-radius:8px; background:white; font-size:11px; font-weight:600; }
+.memphis-tasks b { display:grid; width:17px; height:17px; place-items:center; border:2px solid #17140d; border-radius:4px; background:#12b3a4; color:white; font-size:11px; }
+.memphis-tasks b.empty { background:white; }
+.memphis-logos { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:18px; padding:25px max(20px,calc((100vw - 1160px)/2)); background:#17140d; color:#f5efe2; }
+.memphis-logos>span { color:#ffc531; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.memphis-logos>strong { font:700 clamp(15px,2vw,21px) 'Bricolage Grotesque',sans-serif; opacity:.88; }
+body.home-page .format-strip { background:#f5efe2; border:0; }
+body.home-page .chips span { border:0; border-radius:0; background:transparent; color:#514c43; font-weight:700; }
+body.home-page .section { background:#f5efe2; }
+body.home-page .section.tint { background:#f5efe2; }
+body.home-page .section .eyebrow { display:table; margin-inline:auto; padding:8px 13px; border:3px solid #17140d; border-radius:999px; background:#6b5be6; color:white; letter-spacing:.06em; }
+body.home-page .section h2 { text-align:center; }
+body.home-page #features .grid.two { grid-template-columns:repeat(3,minmax(0,1fr)); }
+body.home-page .grid article { min-height:220px; border:3px solid #17140d; border-radius:20px; background:white; box-shadow:7px 7px 0 #17140d; }
+body.home-page .number { width:54px; height:54px; border:3px solid #17140d; border-radius:14px; background:#ff5b57; box-shadow:4px 4px 0 #17140d; color:white; }
+body.home-page .grid article:nth-child(2) .number { background:#12b3a4; }
+body.home-page .grid article:nth-child(3) .number { background:#6b5be6; }
+.memphis-confetti { position:absolute; z-index:-1; pointer-events:none; color:#6b5be6; animation:memphis-bob 6s ease-in-out infinite; }
+.memphis-plus { top:3%; right:2%; font-size:58px; animation:memphis-spin 26s linear infinite; }
+.memphis-triangle { right:4%; bottom:12%; color:#ff5b57; font-size:34px; -webkit-text-stroke:2px #17140d; animation:memphis-bob 5s ease-in-out infinite; }
+@keyframes memphis-bob { 50% { transform:translateY(-12px) rotate(7deg); } }
+@keyframes memphis-spin { to { transform:rotate(360deg); } }
+@media(max-width:900px) { body.home-page .hero { grid-template-columns:minmax(0,1fr); gap:32px; } .memphis-dashboard { justify-self:center; } }
+@media(max-width:640px) { body.home-page .hero h1 { font-size:clamp(44px,12vw,58px); } body.home-page #features .grid.two { grid-template-columns:1fr; } .memphis-dashboard { transform:rotate(-1deg); } .memphis-browser strong { font-size:10px; } }
+body.home-page .hero { overflow:visible; }
+body.home-page .home-trust { display:flex; align-items:center; gap:13px; margin-top:22px; }
+body.home-page .home-trust p { margin:0; color:#514c43; font-size:12px; line-height:1.45; }
+body.home-page .home-trust strong { color:#17140d; font-size:13px; }
+body.home-page .home-avatars { display:flex; padding-left:4px; }
+body.home-page .home-avatars i { display:grid; width:32px; height:32px; margin-left:-5px; place-items:center; border:2px solid #17140d; border-radius:50%; background:#ff5b57; color:#17140d; font-size:11px; font-style:normal; font-weight:800; }
+body.home-page .home-avatars i:nth-child(2) { background:#12b3a4; } body.home-page .home-avatars i:nth-child(3) { background:#6b5be6;color:white; } body.home-page .home-avatars i:nth-child(4) { background:#ffc531; }
+body.home-page .marker-teal::after { background:#12b3a4; }
+body.home-page #features .grid article { position:relative; overflow:hidden; }
+body.home-page #features .grid article::after { position:absolute; right:-28px; bottom:-36px; width:100px; height:100px; border-radius:50%; background:#ff5b5730; content:''; }
+body.home-page #features .grid article:nth-child(2)::after { background:#12b3a430; }
+body.home-page #features .grid article:nth-child(3)::after { background:#6b5be630; }
+body.home-page #features .grid article h3,body.home-page #features .grid article p,body.home-page #features .grid article .number { position:relative; z-index:1; }
+body.home-page .memphis-confetti { text-shadow:2px 2px 0 #17140d; }

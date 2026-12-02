@@ -30,36 +30,3 @@
 .studio-art-design { position: absolute; left: 5px; top: 0; width: 150px; height: 160px; padding: 20px; border: 1px solid #e2e4eb; background: white; box-shadow: 0 10px 25px #18223e0b; transform: rotate(-5deg); }
 .studio-art-code { position: absolute; right: 0; top: 44px; width: 164px; padding: 23px 15px; background: #202438; border: 5px solid white; box-shadow: 0 10px 25px #18223e14; font: 10px/23px 'JetBrains Mono',monospace; text-align: left; transform: rotate(4deg); }
 .studio-art-arrow { position: absolute; left: 109px; top: 78px; display: grid; place-items: center; width: 33px; height: 33px; border: 3px solid white; background: #7c3aed; color: white; }
-
-/* Memphis landing and sign-in surface */
-body { background: #f5efe2; color: #17140d; font-family: 'DM Sans', sans-serif; }
-.auth-story { background-color: #f5efe2; background-image: radial-gradient(#17140d18 .8px, transparent .8px); background-size: 22px 22px; }
-.display-heading { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; letter-spacing: -.055em; }
-.memphis-button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; border: 3px solid #17140d; border-radius: 999px !important; box-shadow: 5px 5px 0 #17140d; font-weight: 700; transition: transform .16s ease, box-shadow .16s ease; }
-.memphis-button:hover { transform: translate(2px,2px); box-shadow: 3px 3px 0 #17140d; }
-.memphis-coral { background:#ff5b57; color:white; }
-.memphis-teal { background:#12b3a4; color:white; }
-.marker { position:relative; z-index:0; white-space:nowrap; }
-.marker::before { content:''; position:absolute; z-index:-1; left:-.04em; right:-.04em; bottom:.04em; height:.3em; transform:rotate(-1.5deg); }
-.marker-yellow::before { background:#ffc531; }
-.marker-teal::before { background:#12b3a4; }
-.dashboard-card { width:min(100%, 490px); margin-left:auto; border:3px solid #17140d; border-radius:20px !important; background:#fff; box-shadow:8px 8px 0 #17140d; transform:rotate(-1deg); }
-.dashboard-top { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:2px solid #17140d; background:#fff9ed; padding:.8rem 1rem; font-size:11px; }
-.dashboard-top i { display:block; height:10px; width:10px; border:1.5px solid #17140d; border-radius:50% !important; }
-.chart-panel { border:2px solid #17140d; border-radius:10px !important; background:#faf7ef; padding:.65rem; }
-.chart-bar { display:block; width:10%; border:2px solid #17140d; border-bottom-width:3px; border-radius:7px 7px 0 0 !important; }
-.task-row { display:flex; align-items:center; gap:.6rem; border:1.5px solid #17140d; border-radius:7px !important; background:white; padding:.45rem .6rem; }
-.task-row b { display:grid; width:16px; height:16px; place-items:center; border:1.5px solid #17140d; border-radius:4px !important; background:#12b3a4; color:white; }
-.auth-layout > section:last-child { background:#fffdf8 !important; }
-@media(max-width:1023px) { .auth-layout > section:last-child { background:#f5efe2 !important; } }
-@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition-duration:.01ms !important; } }
-.memphis-logos { display:flex; align-items:center; justify-content:space-around; flex-wrap:wrap; gap:1.5rem; padding:2rem 5vw; background:#17140d; color:#f5efe2; }
-.memphis-logos span { color:#ffc531; font-size:10px; font-weight:800; letter-spacing:.16em; }
-.memphis-logos strong { font-family:'Bricolage Grotesque',sans-serif; font-size:clamp(1rem,2vw,1.35rem); letter-spacing:-.04em; }
-.memphis-features { padding:5rem max(1.5rem,8vw); background:#f5efe2; text-align:center; }
-.feature-card { position:relative; overflow:hidden; border:3px solid #17140d; border-radius:20px !important; background:#fff; padding:1.6rem; text-align:left; box-shadow:7px 7px 0 #17140d; }
-.feature-icon { display:grid; width:54px; height:54px; place-items:center; border:3px solid #17140d; border-radius:13px !important; box-shadow:4px 4px 0 #17140d; color:white; font-size:1.5rem; font-weight:800; }
-.auth-input { border:2px solid #17140d !important; border-radius:10px !important; box-shadow:3px 3px 0 #17140d; }
-.auth-layout > section:last-child .field-label { color:#383328; font-weight:700; }
-.auth-layout > section:last-child form > button { border:3px solid #17140d; border-radius:999px !important; background:#ff5b57; box-shadow:5px 5px 0 #17140d; }
-@media(max-width:639px) { .dashboard-card { margin-top:2rem; } .memphis-features { padding-top:3.5rem; padding-bottom:3.5rem; } }
