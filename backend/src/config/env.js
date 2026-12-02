@@ -2,11 +2,17 @@ import 'dotenv/config';
 import path from 'node:path';
 import os from 'node:os';
 
+const productionClientOrigin = 'https://figmatocode.directstack.tech';
+const configuredClientUrl = process.env.CLIENT_URL || (process.env.NODE_ENV === 'production' ? productionClientOrigin : 'http://localhost:5173');
+const clientUrl = process.env.NODE_ENV === 'production'
+  ? configuredClientUrl.split(',').map(value => /^https?:\/\/localhost(?::\d+)?\/?$/i.test(value.trim()) ? productionClientOrigin : value.trim()).join(',')
+  : configuredClientUrl;
+
 export const env = {
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGO_URI,
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
-  clientOrigins: (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map(value => value.trim()).filter(Boolean),
+  clientUrl,
+  clientOrigins: clientUrl.split(',').map(value => value.trim()).filter(Boolean),
   emailUser: process.env.EMAIL_USER,
   emailPass: process.env.EMAIL_PASS,
   smtpHost: process.env.SMTP_HOST || 'smtp.gmail.com',

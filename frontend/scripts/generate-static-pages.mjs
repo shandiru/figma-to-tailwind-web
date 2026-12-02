@@ -5,9 +5,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const host = 'https://figma-to-code.imdiru.online';
+const host = 'https://figmatocode.directstack.tech';
 const stylesheet = await readFile(path.join(root, 'public', 'seo.css'));
 const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 12);
+const fallowStylesheet = await readFile(path.join(root, 'public', 'fallow.css'));
+const fallowStylesheetVersion = createHash('sha256').update(fallowStylesheet).digest('hex').slice(0, 12);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
 const routes = [
@@ -134,6 +136,9 @@ for (const page of pages) {
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, render(page), 'utf8');
 }
+const fallowHome = (await readFile(path.join(root, 'public', 'fallow-home.html'), 'utf8'))
+  .replace('/fallow.css', '/fallow.css?v=' + fallowStylesheetVersion);
+await writeFile(path.join(dist, 'index.html'), fallowHome, 'utf8');
 const urls = pages.map(p => '<url><loc>' + host + (p.path === '/' ? '/' : p.path) + '</loc><changefreq>monthly</changefreq><priority>' + (p.path==='/'?'1.0':p.path.startsWith('/blog/')?'0.6':'0.8') + '</priority></url>').join('\n');
 await writeFile(path.join(dist,'sitemap.xml'), '<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n' + urls + '\n</urlset>\n');
 await writeFile(path.join(dist,'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /app\nDisallow: /super-admin/\nSitemap: ' + host + '/sitemap.xml\n');
