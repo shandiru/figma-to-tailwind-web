@@ -1,23 +1,20 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import JsonUpload from '../components/JsonUpload.jsx';
-import SectionCanvas from '../components/SectionCanvas.jsx';
-import PreviewPane from '../components/PreviewPane.jsx';
-import CodePane from '../components/CodePane.jsx';
-import HistoryPane from '../components/HistoryPane.jsx';
-import VersionsPane from '../components/VersionsPane.jsx';
+const SectionCanvas = lazy(() => import('../components/SectionCanvas.jsx'));
+const PreviewPane = lazy(() => import('../components/PreviewPane.jsx'));
+const CodePane = lazy(() => import('../components/CodePane.jsx'));
+const HistoryPane = lazy(() => import('../components/HistoryPane.jsx'));
+const VersionsPane = lazy(() => import('../components/VersionsPane.jsx'));
 import Skeleton from '../components/Skeleton.jsx';
 import Toasts from '../components/Toasts.jsx';
 import { useToast } from '../hooks/useToast.js';
 import { convertDesigns, previewLayerFile } from '../services/api.js';
-import { readResult } from '../utils/zip.js';
-import { demoDesign } from '../data/demo.js';
 import Brand from '../components/Brand.jsx';
-import { API_BASE } from '../services/http.js';
 import StudioIcon from '../components/StudioIcon.jsx';
-import SuperAdminDashboard from '../components/SuperAdminDashboard.jsx';
+const SuperAdminDashboard = lazy(() => import('../components/SuperAdminDashboard.jsx'));
 import { trackEvent } from '../utils/analytics.js';
 
-const pluginUrl = `${API_BASE}/plugin`;
+const pluginUrl = 'https://www.figma.com/community/plugin/1693950760341482133/frame-to-code-copy-layers';
 const tabs = ['Design', 'Preview', 'Code', 'Versions', 'History'];
 const jsonFile = data => new File([JSON.stringify(data)], 'figma-layers.json', { type: 'application/json' });
 
@@ -42,6 +39,7 @@ export default function App({ user = null, onLogout, signingOut = false }) {
   const busy = loading || importing;
   const { toasts, push } = useToast();
   const workspace = useRef(null);
+  useEffect(() => { if (user?.role === 'superadmin') setView('admin'); }, [user?.role]);
   useEffect(() => {
     if (imported && window.matchMedia('(max-width: 1279px)').matches) workspace.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [imported]);
@@ -55,6 +53,7 @@ export default function App({ user = null, onLogout, signingOut = false }) {
     setError(''); setLoading(true); trackEvent('convert_start', { framework: exportFormat });
     try {
       const blob = await convertDesigns({ desktop: selectedDesktop, tablet: selectedTablet, mobile: selectedMobile, options: { pageName: selectedName, format: exportFormat } });
+      const { readResult } = await import('../utils/zip.js');
       setResult({ blob, ...(await readResult(blob)) });
       trackEvent('convert_success', { framework: exportFormat });
       setTab('Preview'); setHistoryKey(k => k + 1);
@@ -68,7 +67,8 @@ export default function App({ user = null, onLogout, signingOut = false }) {
     anchor.href = url; anchor.download = `${(pageName || 'page').replace(/\W+/g, '-').toLowerCase()}.zip`;
     anchor.click(); trackEvent('code_download', { framework: exportFormat }); setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const loadDemo = () => {
+  const loadDemo = async () => {
+    const { demoDesign } = await import('../data/demo.js');
     setDesktop(jsonFile(demoDesign())); setTablet(null); setMobile(jsonFile(demoDesign(true)));
     setPageName('Form and Field'); setError('');
     setResult(null); setDesigns({ desktop: null, tablet: null, mobile: null }); setTab('Preview');
@@ -121,8 +121,8 @@ export default function App({ user = null, onLogout, signingOut = false }) {
   };
 
   const readyCount = Number(Boolean(desktop)) + Number(Boolean(tablet)) + Number(Boolean(mobile));
-  if (user?.role === 'superadmin' && view === 'admin') return <SuperAdminDashboard user={user} onOpenWorkspace={() => setView('workspace')} onLogout={onLogout} signingOut={signingOut}/>;
-  return <div className="studio min-h-screen bg-[#e7e2d8] text-slate-800">
+  if (user?.role === 'superadmin' && view === 'admin') return <Suspense fallback={<div className="grid min-h-screen place-items-center text-sm text-slate-500">Opening admin dashboard…</div>}><SuperAdminDashboard user={user} onOpenWorkspace={() => setView('workspace')} onLogout={onLogout} signingOut={signingOut}/></Suspense>;
+  return <Suspense fallback={<main className="grid min-h-screen place-items-center bg-[#e7e2d8] text-sm text-slate-500">Loading workspace…</main>}><div className="studio min-h-screen bg-[#e7e2d8] text-slate-800">
     <aside className="studio-sidebar hidden xl:flex">
       <div className="border-b border-white/10 px-6 py-7"><Brand light/><p className="mt-4 pl-[52px] text-[9px] font-medium uppercase tracking-[.25em] text-slate-500">Design development studio</p></div>
       <nav className="space-y-1 p-4" aria-label="Workspace navigation">
@@ -132,7 +132,7 @@ export default function App({ user = null, onLogout, signingOut = false }) {
         <button type="button" onClick={() => setTab('History')} aria-current={tab === 'History' ? 'page' : undefined} className={`studio-nav ${tab === 'History' ? 'is-active' : ''}`}><StudioIcon name="history"/><span>Export history</span></button>
         {user?.role === 'superadmin' && <button type="button" onClick={() => setView('admin')} className="studio-nav"><StudioIcon name="help"/><span>Super Admin dashboard</span></button>}
       </nav>
-      <div className="mx-4 mt-6 border border-white/10 bg-white/[.025] p-4"><div className="mb-3 flex items-center gap-2 text-xs font-medium text-white"><StudioIcon name="code" size={16}/>Start in Figma</div><p className="text-[11px] leading-5 text-slate-400">Export your frames with their artwork using the Frame to Code plugin.</p><a href={pluginUrl} className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-300">Get the plugin<StudioIcon name="download" size={14}/></a></div>
+      <div className="mx-4 mt-6 border border-white/10 bg-white/[.025] p-4"><div className="mb-3 flex items-center gap-2 text-xs font-medium text-white"><StudioIcon name="code" size={16}/>Start in Figma</div><p className="text-[11px] leading-5 text-slate-400">Export your frames with their artwork using the Frame to Code plugin.</p><a href={pluginUrl} target="_blank" rel="noreferrer" className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-[11px] font-semibold text-violet-300">Get the plugin<StudioIcon name="download" size={14}/></a></div>
       <button type="button" onClick={() => setShowGuide(value => !value)} className="mx-4 mt-auto flex items-center gap-3 border-t border-white/10 px-3 py-5 text-xs text-slate-400 hover:text-white"><StudioIcon name="help" size={16}/>How it works</button>
       <div className="border-t border-white/10 px-5 py-5"><p className="mb-2 text-[9px] uppercase tracking-widest text-slate-500">Open workspace</p><p className="text-[10px] leading-5 text-slate-400">No account needed. Download each build when it’s ready.</p></div>
     </aside>
@@ -143,7 +143,7 @@ export default function App({ user = null, onLogout, signingOut = false }) {
       <main className="mx-auto max-w-[1800px] px-4 py-6 sm:px-8 lg:py-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-5"><div><p className="mb-2 text-[10px] font-semibold uppercase tracking-[.2em] text-violet-600">The workspace</p><h1 className="text-3xl font-semibold tracking-[-.04em] text-slate-950 sm:text-4xl">Design in. Code out.</h1><p className="mt-2 text-xs leading-6 text-slate-500 sm:text-sm">Your Figma layers, brought to life in editable HTML.</p></div><button type="button" disabled={busy} onClick={loadDemo} className="studio-quiet-button bg-white"><StudioIcon name="grid" size={15}/>Try a sample design<StudioIcon name="arrow" size={14}/></button></div>
         <ol className="mb-7 grid grid-cols-3 border border-slate-200 bg-white" aria-label="Build progress">{[['Upload JSON', 'Bring in your frames', readyCount > 0], ['Choose sections', 'Find the right layout', Boolean(imported)], ['Build & export', 'Your next page, ready', Boolean(result)]].map(([label, detail, ready], index) => <li key={label} className={`flex min-w-0 items-center gap-3 px-3 py-4 sm:px-5 ${index ? 'border-l border-slate-200' : ''}`}><span className={`grid h-7 w-7 shrink-0 place-items-center font-mono text-[10px] ${ready ? 'bg-violet-600 text-white' : 'border border-slate-200 text-slate-400'}`}>{ready ? <StudioIcon name="check" size={14}/> : `0${index + 1}`}</span><div className="min-w-0"><p className="text-[11px] font-semibold text-slate-800 sm:text-xs">{label}</p><p className="mt-1 hidden text-[10px] text-slate-400 sm:block">{detail}</p></div></li>)}</ol>
-        {showGuide && <section className="mb-6 border border-violet-200 bg-white p-5 sm:p-6" aria-label="Plugin setup"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">From Figma to your first build</h2><button type="button" onClick={() => setShowGuide(false)} aria-label="Close quick start" className="text-xl text-slate-400">×</button></div><ol className="mt-4 grid gap-4 text-xs leading-6 text-slate-500 md:grid-cols-3"><li><strong className="text-violet-700">01 / Install the plugin</strong><p>Download and unzip the plugin. In Figma, import its manifest.json as a development plugin.</p></li><li><strong className="text-violet-700">02 / Export your frames</strong><p>Export desktop, tablet, or mobile frames as complete JSON files with the plugin.</p></li><li><strong className="text-violet-700">03 / Make your page</strong><p>Upload one or more frame sizes, choose matching sections on the canvas, then build and download your HTML.</p></li></ol><a href={pluginUrl} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-violet-700">Download Figma plugin<StudioIcon name="download" size={14}/></a></section>}
+        {showGuide && <section className="mb-6 border border-violet-200 bg-white p-5 sm:p-6" aria-label="Plugin setup"><div className="flex items-center justify-between"><h2 className="text-sm font-semibold">From Figma to your first build</h2><button type="button" onClick={() => setShowGuide(false)} aria-label="Close quick start" className="text-xl text-slate-400">×</button></div><ol className="mt-4 grid gap-4 text-xs leading-6 text-slate-500 md:grid-cols-3"><li><strong className="text-violet-700">01 / Install the plugin</strong><p>Download and unzip the plugin. In Figma, import its manifest.json as a development plugin.</p></li><li><strong className="text-violet-700">02 / Export your frames</strong><p>Export desktop, tablet, or mobile frames as complete JSON files with the plugin.</p></li><li><strong className="text-violet-700">03 / Make your page</strong><p>Upload one or more frame sizes, choose matching sections on the canvas, then build and download your HTML.</p></li></ol><a href={pluginUrl} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-violet-700">Open Figma Community plugin<StudioIcon name="download" size={14}/></a></section>}
         <div className="grid items-start gap-5 lg:grid-cols-[300px_minmax(0,1fr)]">
           <aside className="space-y-5">
             <section className="workspace-card"><div className="studio-card-heading"><div className="flex items-center gap-2"><StudioIcon name="upload" size={16}/><h2>Source files</h2></div><span className="font-mono text-[10px] text-slate-400">{readyCount}/3 READY</span></div><div className="space-y-5 p-5" aria-label="JSON uploads"><JsonUpload title="Desktop frame" file={designs.desktop?.uploadFile || desktop} onChange={changeDesktop} disabled={busy}/><JsonUpload title="Tablet frame" file={designs.tablet?.uploadFile || tablet} onChange={changeTablet} disabled={busy}/><JsonUpload title="Mobile frame" file={designs.mobile?.uploadFile || mobile} onChange={changeMobile} disabled={busy}/><p className="border-t border-slate-100 pt-4 text-[11px] leading-5 text-slate-400">Use one, two, or all three frame sizes for responsive output. <button type="button" onClick={() => setShowGuide(true)} className="font-medium text-violet-600 hover:underline">Need the plugin?</button></p></div></section>
@@ -159,9 +159,9 @@ export default function App({ user = null, onLogout, signingOut = false }) {
             {result?.warnings?.length > 0 && <div className="border-t border-amber-200 bg-amber-50 p-4 text-xs leading-5 text-amber-800">{result.warnings.map((warning, index) => <p key={index}>{warning}</p>)}</div>}
           </section>
         </div>
-        <footer className="mt-6 flex flex-wrap justify-between gap-2 text-[10px] leading-5 text-slate-400"><span>Made from your layers. Made for the web.</span><span>Frame to Code · Your private workspace · <a href="https://github.com/shandiru" target="_blank" rel="noreferrer" className="font-medium text-slate-500 hover:text-violet-700">Developed by Dirushan</a></span></footer>
+        <footer className="mt-6 flex flex-wrap justify-between gap-2 text-[10px] leading-5 text-slate-400"><span>Made from your layers. Made for the web.</span><span>Frame to Code · Your private workspace · <a href="https://imdiru.online/" target="_blank" rel="noreferrer" className="font-medium text-slate-500 hover:text-violet-700">Developed by Dirushan</a></span></footer>
       </main>
     </div>
     <Toasts toasts={toasts}/>
-  </div>;
+  </div></Suspense>;
 }
