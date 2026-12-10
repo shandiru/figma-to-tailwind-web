@@ -1,0 +1,45 @@
+export const comparisonData = {
+  lastChecked: '2026-12',
+  columns: ['Tool', 'Input method', 'Sign-up needed', 'Output formats', 'Price', 'What you get'],
+  rows: [
+    {
+      tool: 'Frame to Code',
+      inputMethod: 'Frame to Code Figma plugin → JSON upload',
+      signup: 'Free verified account (no Figma API token)',
+      outputFormats: 'HTML, React, Vue, all with Tailwind CSS',
+      price: 'Free',
+      whatYouGet: 'Editable project files (ZIP) with preview',
+      highlight: true,
+    },
+    {
+      tool: 'Anima',
+      inputMethod: 'Anima Figma plugin, or Figma link in Anima Playground',
+      signup: 'Anima account',
+      outputFormats: 'HTML, React, Vue; Tailwind, CSS, CSS Modules, styled-components; shadcn, MUI',
+      price: 'Free plan (3 builds, 5 Figma imports/month); paid plans; Enterprise from $500/mo (annual)',
+      whatYouGet: 'Code package, snippets, or Playground link; AI prompt editing',
+    },
+    {
+      tool: 'Locofy',
+      inputMethod: 'Locofy Figma plugin (also Adobe XD)',
+      signup: 'Locofy account; usage metered in LDM tokens',
+      outputFormats: 'React, React Native, Next.js, HTML/CSS, Vue, Angular, Flutter',
+      price: '7-day free trial, then Hobby $40/mo; Pro $80/mo; Enterprise custom',
+      whatYouGet: 'Exported code; GitHub sync on Enterprise only',
+    },
+    {
+      tool: 'Figma Dev Mode',
+      inputMethod: 'Built into Figma (Dev Mode toggle)',
+      signup: 'Full or Dev seat on a paid Figma plan (not Starter)',
+      outputFormats: 'CSS, iOS, Android code snippets',
+      price: 'Included with Full/Dev seats on Professional and above',
+      whatYouGet: 'Inspect specs and copy snippets for handoff, not a full project',
+    },
+  ],
+  sources: [
+    { label: 'Anima pricing', href: 'https://www.animaapp.com/pricing' },
+    { label: 'Anima Figma plugin docs', href: 'https://support.animaapp.com/en/articles/11721866-anima-figma-plugin-design-to-code-in-figma' },
+    { label: 'Locofy pricing', href: 'https://locofy.ai/pricing' },
+    { label: 'Figma pricing', href: 'https://www.figma.com/pricing/' },
+  ],
+};

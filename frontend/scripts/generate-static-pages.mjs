@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { comparisonData } from '../src/data/comparisonData.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -11,6 +12,10 @@ const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').
 const editorialStylesheet = await readFile(path.join(root, 'public', 'editorial.css'));
 const editorialStylesheetVersion = createHash('sha256').update(editorialStylesheet).digest('hex').slice(0, 12);
 const escapeHtml = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const comparisonTable = '<table class="comparison-table"><caption>Compare design input, sign-up, output, price, and deliverables</caption><thead><tr>' + comparisonData.columns.map(column => '<th scope="col">' + escapeHtml(column) + '</th>').join('') + '</tr></thead><tbody>' + comparisonData.rows.map(row => '<tr' + (row.highlight ? ' class="comparison-table__featured"' : '') + '><th scope="row">' + escapeHtml(row.tool) + '</th><td>' + escapeHtml(row.inputMethod) + '</td><td>' + escapeHtml(row.signup) + '</td><td>' + escapeHtml(row.outputFormats) + '</td><td>' + escapeHtml(row.price) + '</td><td>' + escapeHtml(row.whatYouGet) + '</td></tr>').join('') + '</tbody></table>';
+const comparisonDate = new Date(comparisonData.lastChecked + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const comparisonNote = 'Competitor details checked ' + comparisonDate + ' from each vendor\'s public pages. Plans change, so confirm on the vendor site.';
+const comparisonSources = comparisonData.sources.map(source => '<a href="' + escapeHtml(source.href) + '" target="_blank" rel="noopener">' + escapeHtml(source.label) + '</a>').join(' · ');
 
 const routes = [
   { path: '/figma-to-tailwind', title: 'Figma to Tailwind CSS Converter | Frame to Code', description: 'Convert selected Figma frames into responsive Tailwind CSS with HTML, React, or Vue. Preview and download editable code.', h1: 'Convert Figma to Tailwind CSS', paras: [
@@ -148,6 +153,9 @@ const editorialHome = (await readFile(path.join(root, 'public', 'editorial-home.
   .replace('{{HOME_SCHEMA}}', homeSchema)
   .replace('{{HOME_FAQ}}', linkedHomeFaq)
   .replace('{{HOME_GUIDES}}', homeGuides)
+  .replace('{{COMPARISON_TABLE}}', comparisonTable)
+  .replace('{{COMPARISON_NOTE}}', comparisonNote)
+  .replace('{{COMPARISON_SOURCES}}', comparisonSources)
   .replace('/editorial.css', '/editorial.css?v=' + editorialStylesheetVersion);
 await writeFile(path.join(dist, 'index.html'), editorialHome, 'utf8');
 const lastmod = new Date().toISOString().slice(0, 10);
