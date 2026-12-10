@@ -64,9 +64,11 @@
     document.querySelectorAll('[data-fit]').forEach(node => {
       const measure = document.createElement('canvas').getContext('2d');
       measure.font = '100px Anton';
-      const textWidth = Math.max(1, measure.measureText(node.textContent.trim()).width);
+      const fitLines = [...node.querySelectorAll('[data-fit-line]')];
+      const textWidth = Math.max(1, ...fitLines.map(line => measure.measureText(line.textContent.trim()).width), ...(!fitLines.length ? [measure.measureText(node.textContent.trim()).width] : []));
       const fit = (node.parentElement.clientWidth * 100) / textWidth;
-      node.style.fontSize = `${Math.min(innerWidth * .21, 310, fit)}px`;
+      const minimum = innerWidth < 760 ? 27 : 52;
+      node.style.fontSize = `${Math.max(minimum, Math.min(innerWidth * .21, 310, fit))}px`;
     });
   }
 
