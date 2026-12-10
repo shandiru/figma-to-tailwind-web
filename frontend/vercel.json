@@ -1,37 +1,15 @@
-{
+﻿{
   "headers": [
-    {
-      "source": "/app",
-      "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
-      ]
-    },
-    {
-      "source": "/super-admin/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
-      "source": "/api/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    }
+    { "source": "/app", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow, noarchive" }] },
+    { "source": "/super-admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow, noarchive" }] },
+    { "source": "/api/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] }
   ],
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/app", "destination": "/app.html" },
     { "source": "/super-admin/register", "destination": "/app.html" },
-    {
-      "source": "/api/:path*",
-      "destination": "https://figmatocodeapi.directstack.tech/api/:path*"
-    },
+    { "source": "/api/:path*", "destination": "https://figmatocodeapi.directstack.tech/api/:path*" },
     { "source": "/figma-to-tailwind", "destination": "/figma-to-tailwind/index.html" },
     { "source": "/figma-to-react", "destination": "/figma-to-react/index.html" },
     { "source": "/figma-to-vue", "destination": "/figma-to-vue/index.html" },
@@ -41,10 +19,6 @@
     { "source": "/blog/:article", "destination": "/blog/:article/index.html" },
     { "source": "/privacy", "destination": "/privacy/index.html" },
     { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
+    { "source": "/contact", "destination": "/contact/index.html" }
   ]
 }

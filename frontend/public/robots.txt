@@ -3,7 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /app
 Disallow: /super-admin/
-Disallow: /super-admin/
-
 Sitemap: https://figmatocode.directstack.tech/sitemap.xml
-Host: figmatocode.directstack.tech

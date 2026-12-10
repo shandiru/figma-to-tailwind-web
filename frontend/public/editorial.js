@@ -165,7 +165,7 @@
       const overflow = Math.max(0, rail.scrollWidth - (innerWidth - pad * 2));
       root.style.setProperty('--rail-x', `${-overflow * railProgress}px`);
       root.style.setProperty('--rail-progress', `${railProgress * 100}%`);
-      document.querySelector('.rail-count').textContent = `${String(Math.min(6, Math.floor(railProgress * 6) + 1)).padStart(2, '0')} — 06`;
+      document.querySelector('.rail-count').textContent = `${String(Math.min(4, Math.floor(railProgress * 4) + 1)).padStart(2, '0')} — 04`;
     } else if (railMeter) root.style.setProperty('--rail-progress', '100%');
     const packet = stages.packet ? progress(stages.packet) : 0;
     root.style.setProperty('--packet-alpha', `${smooth(packet * 1.5)}`);
