@@ -90,7 +90,7 @@
     const { ctx, width: w, height: h } = sizeCanvas(canvas);
     const type = canvas.dataset.plate || '';
     const accent = type === 'react' ? '#7770df' : type === 'vue' ? '#54a67a' : '#ef493c';
-    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#e7e2d8'; ctx.fillRect(0, 0, w, h);
+    ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#c8c0b2'; ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = '#fffdf8'; ctx.fillRect(w * .08, h * .1, w * .84, h * .78);
     ctx.strokeStyle = '#171717'; ctx.lineWidth = 1; ctx.strokeRect(w * .08, h * .1, w * .84, h * .78);
     ctx.fillStyle = '#241a12'; ctx.fillRect(w * .08, h * .1, w * .84, h * .12);
@@ -103,9 +103,9 @@
       for (let line = 0; line < 5; line++) { ctx.fillStyle = line % 2 ? '#d4c7a9' : accent; ctx.fillRect(w * .19, h * (.57 + line * .035), w * (.2 + (line % 3) * .08), 2); }
       ctx.fillStyle = '#fffdf8'; ctx.font = '9px "Martian Mono",monospace'; ctx.fillText('FRAME → FILES', w * .56, h * .72);
     } else {
-      ctx.fillStyle = '#d9d3c7'; ctx.fillRect(w * .14, h * .52, w * .2, h * .24);
+      ctx.fillStyle = '#d4ccbd'; ctx.fillRect(w * .14, h * .52, w * .2, h * .24);
       ctx.fillStyle = accent; ctx.fillRect(w * .4, h * .52, w * .2, h * .24);
-      ctx.fillStyle = '#d9d3c7'; ctx.fillRect(w * .66, h * .52, w * .2, h * .24);
+      ctx.fillStyle = '#d4ccbd'; ctx.fillRect(w * .66, h * .52, w * .2, h * .24);
     }
     ctx.fillStyle = 'rgba(23,23,23,.62)'; ctx.font = '8px "Martian Mono",monospace'; ctx.fillText(type.toUpperCase() + ' / FRAME TO CODE', w * .12, h * .83);
     if (time) { ctx.globalAlpha = .035; ctx.fillStyle = accent; ctx.fillRect(Math.sin(time / 1800) * 8, 0, w, h); }
@@ -170,9 +170,9 @@
       document.querySelector('.rail-count').textContent = `${String(Math.min(4, Math.floor(railProgress * 4) + 1)).padStart(2, '0')} — 04`;
     } else if (railMeter) root.style.setProperty('--rail-progress', '100%');
     const packet = stages.packet ? progress(stages.packet) : 0;
-    root.style.setProperty('--packet-alpha', `${smooth(packet * 1.5)}`);
-    root.style.setProperty('--packet-enter', `${38 * (1 - smooth(packet))}px`);
-    root.style.setProperty('--packet-scale', `${.78 + .22 * smooth(packet)}`);
+    root.style.setProperty('--packet-alpha', `${.9 + .1 * smooth(packet * 1.5)}`);
+    root.style.setProperty('--packet-enter', `${10 * (1 - smooth(packet))}px`);
+    root.style.setProperty('--packet-scale', `${.94 + .06 * smooth(packet)}`);
     root.style.setProperty('--packet-cut', `${smooth((packet - .78) / .22)}`);
     root.style.setProperty('--packet-cut-y', `${58 * smooth((packet - .78) / .22)}%`);
     root.style.setProperty('--packet-meter', `${packet}`);
