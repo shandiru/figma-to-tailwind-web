@@ -1,4 +1,17 @@
-﻿{
+{
+  "redirects": [
+    { "source": "/blog/", "destination": "/blog", "statusCode": 301 },
+    { "source": "/figma-to-tailwind/", "destination": "/figma-to-tailwind", "statusCode": 301 },
+    { "source": "/figma-to-react/", "destination": "/figma-to-react", "statusCode": 301 },
+    { "source": "/figma-to-vue/", "destination": "/figma-to-vue", "statusCode": 301 },
+    { "source": "/figma-to-html/", "destination": "/figma-to-html", "statusCode": 301 },
+    { "source": "/convert-figma-frame-to-code/", "destination": "/convert-figma-frame-to-code", "statusCode": 301 },
+    { "source": "/blog/figma-to-code-html-react-responsive/", "destination": "/blog/figma-to-code-html-react-responsive", "statusCode": 301 },
+    { "source": "/blog/react-vs-figma/", "destination": "/blog/react-vs-figma", "statusCode": 301 },
+    { "source": "/blog/convert-figma-to-tailwind-step-by-step/", "destination": "/blog/convert-figma-to-tailwind-step-by-step", "statusCode": 301 },
+    { "source": "/blog/figma-to-react-tools-compared/", "destination": "/blog/figma-to-react-tools-compared", "statusCode": 301 },
+    { "source": "/blog/frame-to-code-vs-anima-vs-locofy/", "destination": "/blog/frame-to-code-vs-anima-vs-locofy", "statusCode": 301 }
+  ],
   "headers": [
     { "source": "/app", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow, noarchive" }] },
     { "source": "/super-admin/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, follow, noarchive" }] },
