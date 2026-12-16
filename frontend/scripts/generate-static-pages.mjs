@@ -166,7 +166,7 @@ const faqPluginLabel = escapeHtml('Install the Frame to Code Figma Community plu
 const linkedHomeFaq = homeFaq.replace(faqPluginLabel, '<a href="https://www.figma.com/community/plugin/1693950760341482133">' + faqPluginLabel + '</a>');
 const homeGuides = routes.map(route => '<a class="guide-item" href="' + route.path + '"><span>' + escapeHtml(route.h1) + '</span><p>' + escapeHtml(route.description) + '</p><b>Read guide</b></a>').join('');
 const homeSchema = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, app, website, faqSchema] });
-const editorialHome = (await readFile(path.join(root, 'public', 'editorial-home.html'), 'utf8'))
+const editorialHome = (await readFile(path.join(root, 'scripts', 'templates', 'editorial-home.html'), 'utf8'))
   .replaceAll('{{SITE_URL}}', host)
   .replace('{{HOME_SCHEMA}}', homeSchema)
   .replace('{{HOME_FAQ}}', linkedHomeFaq)
