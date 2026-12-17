@@ -1,6 +1,7 @@
 (() => {
   const root = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const simpleMode = reduceMotion || matchMedia('(max-width: 767px)').matches;
   const stages = Object.fromEntries([...document.querySelectorAll('[data-stage]')].map(node => [node.dataset.stage, node]));
   const rail = document.querySelector('.output-rail');
   const railMeter = document.querySelector('.rail-meter i');
@@ -10,6 +11,16 @@
   const packetSow = document.querySelector('[data-packet-sow]');
   const packetStatus = document.querySelector('.packet-status');
   const chapters = [...document.querySelectorAll('[data-chapter]')];
+  const visibleCanvases = new WeakSet();
+  const canvasObserver = !simpleMode && 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    visibleCanvases.add(entry.target);
+    canvasObserver.unobserve(entry.target);
+  }), { rootMargin: '160px' }) : null;
+  document.querySelectorAll('canvas').forEach(canvas => {
+    if (canvasObserver) canvasObserver.observe(canvas);
+    else if (!simpleMode) visibleCanvases.add(canvas);
+  });
   const currentPhase = { packet: -1, season: -1 };
   const clamp = value => Math.max(0, Math.min(1, value));
   const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
@@ -48,7 +59,7 @@
         textNode.replaceWith(fragment);
       }
     }
-    if (reduceMotion || !('IntersectionObserver' in window)) {
+    if (simpleMode || !('IntersectionObserver' in window)) {
       document.querySelectorAll('[data-rev],[data-word]').forEach(node => node.classList.add('is-revealed'));
       return;
     }
@@ -186,13 +197,28 @@
       currentPhase.season = chapter;
       chapters.forEach(node => node.classList.toggle('is-active', Number(node.dataset.chapter) === chapter));
     }
-    document.querySelectorAll('.matrix-canvas').forEach(canvas => drawSoil(canvas, time));
-    document.querySelectorAll('.contour-canvas').forEach(canvas => drawContours(canvas, time));
-    document.querySelectorAll('[data-plate]').forEach(canvas => drawPlate(canvas, time));
+    document.querySelectorAll('.matrix-canvas').forEach(canvas => { if (visibleCanvases.has(canvas)) drawSoil(canvas, time); });
+    document.querySelectorAll('.contour-canvas').forEach(canvas => { if (visibleCanvases.has(canvas)) drawContours(canvas, time); });
+    document.querySelectorAll('[data-plate]').forEach(canvas => { if (visibleCanvases.has(canvas)) drawPlate(canvas, time); });
   }
   function requestRender(time = performance.now()) { if (!frame) frame = requestAnimationFrame(render.bind(null, time)); }
 
-  setupReveal(); fitPoster();
+  setupReveal();
+  if (simpleMode) {
+    root.style.setProperty('--hero-type-y', '0px');
+    root.style.setProperty('--hero-type-scale', '1');
+    root.style.setProperty('--hero-type-alpha', '1');
+    root.style.setProperty('--hero-meta-alpha', '1');
+    root.style.setProperty('--manifesto-wipe', '100%');
+    root.style.setProperty('--manifesto-scale', '1');
+    root.style.setProperty('--packet-alpha', '1');
+    root.style.setProperty('--packet-enter', '0px');
+    root.style.setProperty('--packet-scale', '1');
+    root.style.setProperty('--packet-cut', '0');
+    document.querySelectorAll('[data-stage]').forEach(node => { node.style.removeProperty('--stage-length'); });
+    return;
+  }
+  fitPoster();
   document.fonts?.ready?.then(fitPoster);
   addEventListener('scroll', () => requestRender(), { passive: true });
   addEventListener('resize', () => { fitPoster(); requestRender(); }, { passive: true });
